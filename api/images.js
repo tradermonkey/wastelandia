@@ -1,3 +1,5 @@
+//ok i have to admit i didnt make this i used my special  buddy to make it as i have no idea how to do discor dbot stuff
+
 //gets the images from a discord channel
 //the token lives in vercel settings, not here, so nobody can see it
 export default async function handler(req, res) {
