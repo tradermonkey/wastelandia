@@ -1,0 +1,28 @@
+name: gallery scan
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"   #every 6 hours
+  workflow_dispatch:         #big button to run it whenever
+
+permissions:
+  contents: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: steal the pics
+        run: python3 gallery_scan.py
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          DISCORD_CHANNEL: ${{ secrets.DISCORD_CHANNEL }}
+
+      - name: save them
+        run: |
+          git config user.name "gallery bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fungus images.json
+          git diff --cached --quiet || (git commit -m "new pics" && git push)
