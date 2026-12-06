@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>wastelands </title>
+  <link rel="icon" href="doofus.webp">
+  <style>
+    body { background-color: rgb(44, 44, 44); margin: 0; font-family: Arial, sans-serif; overflow: hidden; }
+
+    .float {
+      position: fixed;
+      left: -400px;
+      image-rendering: pixelated;
+      animation: drift linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes drift {
+      from { left: -400px; }
+      to   { left: 110%; }
+    }
+  </style>    
+</head>
+<body>
+
+  <!-- muscia -->
+  <audio id="music" src="panda.mp3" loop></audio>
+  <script>
+    document.addEventListener("click", function () {
+      document.getElementById("music").play();
+    }, { once: true });
+  </script>
+
+  <!-- dark bit over the floaty images -->
+  <div style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.6); z-index: 5; pointer-events: none;"></div>
+
+
+  <button onclick="var s = document.getElementById('sidebar'); s.style.left = (s.style.left == '0px') ? '-250px' : '0px';" style="position: fixed; top: 15px; left: 15px; z-index: 1000; font-size: 24px; background: #222; color: white; border: none; padding: 8px 14px; cursor: pointer;">☰</button>
+
+  <!-- sidebar -->
+  <div id="sidebar" style="position: fixed; top: 0; left: -250px; width: 250px; height: 100%; background-color: #222; color: white; padding-top: 70px; transition: left 0.3s; z-index: 999;">
+    <a href="Library.html" style="display: block; color: white; padding: 12px 20px; text-decoration: none;">The library</a>
+    <a href="#" style="display: block; color: white; padding: 12px 20px; text-decoration: none;">About</a>
+    <a href="#" style="display: block; color: white; padding: 12px 20px; text-decoration: none;">Contact</a>
+  </div>
+
+  <!-- slider for how many images -->
+  <div style="position: fixed; right: 15px; top: 50%; transform: translateY(-50%); z-index: 1000; background: #222; color: white; padding: 12px 8px; border-radius: 8px; text-align: center;">
+    <div id="amountLabel" style="margin-bottom: 8px;">1x</div>
+    <input id="amountSlider" type="range" min="1" max="10" value="1" step="1" style="writing-mode: vertical-lr; direction: rtl; height: 200px; cursor: pointer;">
+  </div>
+
+  <!-- funny monkey heheheheheheheh -->
+  <div style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; z-index: 10;">
+    <img src="monki.gif" style="width: 300px; image-rendering: pixelated;">
+    <p> </p>
+    <p> </p>
+    <p> </p>
+    <p style="color: white; font-size: 24px; margin: 10px 0 0 0; font-family: 'Comic Sans MS', cursive, sans-serif;">Welcome to wastelands.cc</p>
+  </div>
+
+  <p style="position: fixed; left: 50%; transform: translateX(-50%); color: white; font-size: 14px; z-index: 10;"> site made by trader and krypt</p>
+
+  <script>
+    // Names of the images in"secrets" folder:
+    //im sure theres an eaiser way to do this but NAAAAAAAAAAAAAAAAAAH
+    //(there was an easier way. it gets them from list.json now)
+    var images = [];
+
+    var baseAmount = 40; //how many images at 1x
+    var startAt = 1; //what multiplier it starts on
+    var floaters = []; //all the images on screen rn
+
+    function rand(min, max) { return min + Math.random() * (max - min); }
+
+    //gives an image a random pic, size and height
+    function randomise(img) {
+      img.src = "secrets/" + images[Math.floor(Math.random() * images.length)];
+      img.style.width = rand(50, 300) + "px";
+      img.style.top = rand(-10, 90) + "%";
+    }
+
+    //makes one floaty image
+    function addImage() {
+      var img = document.createElement("img");
+      img.className = "float";
+      randomise(img);
+      var speed = rand(8, 30); //seconds to get across the screen
+      img.style.animationDuration = speed + "s";
+      img.style.animationDelay = -rand(0, speed) + "s"; //so it starts halfway across
+      img.addEventListener("animationiteration", function () { randomise(this); });
+      document.body.appendChild(img);
+      floaters.push(img);
+    }
+
+    //adds or removes images till theres the right amount
+    function setAmount(multiplier) {
+      if (images.length == 0) return;
+      var target = baseAmount * multiplier;
+      while (floaters.length < target) addImage();
+      while (floaters.length > target) floaters.pop().remove();
+      document.getElementById("amountLabel").textContent = multiplier + "x";
+    }
+
+    //slider stuff
+    var slider = document.getElementById("amountSlider");
+    slider.value = startAt;
+    slider.addEventListener("input", function () {
+      setAmount(Number(this.value));
+    });
+
+    //loads list.json then starts
+    fetch("secrets/list.json")
+      .then(function (r) { return r.json(); })
+      .then(function (list) {
+        images = list;
+        setAmount(startAt);
+      });
+  </script>
+
+</body>
+</html>
