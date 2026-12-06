@@ -4,10 +4,20 @@ export default async function handler(req, res) {
   const token = process.env.DISCORD_TOKEN;
   const channel = process.env.DISCORD_CHANNEL;
 
+  //checks the settings are actually there
+  if (!token || !channel) {
+    return res.status(500).json({ error: "token or channel missing in vercel settings (did u redeploy?)" });
+  }
+
   const r = await fetch(`https://discord.com/api/v10/channels/${channel}/messages?limit=100`, {
     headers: { Authorization: `Bot ${token}` }
   });
   const messages = await r.json();
+
+  //if discord said no, show why
+  if (!r.ok) {
+    return res.status(r.status).json({ error: "discord said no", discord: messages });
+  }
 
   //only keep the image links
   const images = [];
@@ -19,5 +29,5 @@ export default async function handler(req, res) {
 
   //remembers the result for 5 mins so discord doesnt get spammed
   res.setHeader("Cache-Control", "s-maxage=300");
-  res.json(images);
+  res.json({ found: images.length, checked: messages.length, images: images });
 }
