@@ -3,117 +3,86 @@
 <head>
   <meta charset="UTF-8">
   <title>wastelands </title>
-  <link rel="icon" href="doofus.webp">
+  <link rel="icon" href="doofus.webp"> 
+  <style>
+    body { background: #f7f2e8; margin: 0; font-family: 'Comic Sans MS', cursive, sans-serif; text-align: center; }
+    button { background: #222; color: white; border: none; padding: 12px 24px; font-size: 18px; font-family: inherit; border-radius: 8px; cursor: pointer; }
+    #disclaimer { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7); align-items: center; justify-content: center; }
+    #gallery { display: none; padding-top: 30px; }
+  </style>
 </head>
-<body style="background-color: white; margin: 0; font-family: 'Comic Sans MS', cursive, sans-serif; text-align: center;">
+<body>
 
   <!-- intro -->
-  <video id="intro" src="intro.mp4" playsinline onended="this.remove(); startMusic();" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 100;"></video>
+  <video id="intro" src="intro.mp4" playsinline onended="this.remove(); startMusic();" style="position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 100;"></video>
 
   <!-- el sonidito -->
   <audio id="music" src="3ds.mp3" loop></audio>
 
-  <!-- text n button -->
+  <!-- welcome page -->
   <div id="welcome">
     <h1 style="margin-top: 60px;">welcome to the gallery!</h1>
-    <p style="font-size: 18px;">click here to enter...</p>
-    <button onclick="document.getElementById('disclaimer').style.display = 'flex';" style="background: #222; color: white; border: none; padding: 12px 24px; font-size: 18px; font-family: inherit; border-radius: 8px; cursor: pointer;">👀</button>
+    <p>click here to enter...</p>
+    <button onclick="disclaimer.style.display = 'flex'">👀</button>
   </div>
 
   <!-- disclaimer -->
-  <div id="disclaimer" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7); z-index: 50; align-items: center; justify-content: center;">
-    <div style="background: white; padding: 30px; border-radius: 12px; max-width: 400px;">
-      <h2 style="margin-top: 0;">WARNING</h2>
-      <p>The images shown are images taken from both the official wastelands discord server as well as the original google image archive. I AM NOT RESPONSABLE FOR ANNY OFFENSE OR DISGUST YOU MAY FEEL WHEN BROWSING THESE IMAGES. VIEW AT YOUR OWN RISK.</p>
-      <p>With this in mind, please click if you understand and accept the fact that these people suck.</p>
-      <button onclick="enterGallery()" style="background: #222; color: white; border: none; padding: 12px 24px; font-size: 18px; font-family: inherit; border-radius: 8px; cursor: pointer;">continue</button>
+  <div id="disclaimer">
+    <div style="background: #f7f2e8; padding: 30px; border-radius: 12px; max-width: 400px;">
+      <h2>disclaimer</h2>
+      <p>put ur disclaimer text here</p>
+      <button onclick="disclaimer.remove(); welcome.remove(); gallery.style.display = 'block'; randomImage();">continue</button>
     </div>
   </div>
 
-  <!-- the gallery -->
-  <div id="gallery" style="display: none; padding-top: 30px;">
-    <p id="imageId" style="font-size: 22px; margin: 0 0 10px 0;">loading...</p>
-    <img id="galleryImage" style="max-width: 80vw; max-height: 60vh; border-radius: 8px;">
+  <!-- fuck you future tradermonkey you wont know what this shit does go fuck yourself -->
+  <div id="gallery">
+    <h2 id="title"></h2>
+    <img id="pic" style="max-width: 80vw; max-height: 60vh;">
     <br><br>
-    <button onclick="randomImage()" style="background: #2ecc40; color: white; border: none; padding: 12px 24px; font-size: 18px; font-family: inherit; border-radius: 8px; cursor: pointer;">New image!</button>
+    <button onclick="randomImage()" style="background: #2ecc40;">New image!</button>
     <br><br>
-    <input id="searchBox" type="number" min="1" placeholder="type an id..." style="padding: 10px; font-size: 16px; font-family: inherit; border-radius: 8px; border: 2px solid #222; width: 150px;">
-    <button onclick="searchImage()" style="background: #222; color: white; border: none; padding: 10px 18px; font-size: 16px; font-family: inherit; border-radius: 8px; cursor: pointer;">find</button>
-    <p id="searchError" style="color: red;"></p>
+    <form onsubmit="showImage(searchBox.value - 1); return false;">
+      <span id="imageId" style="color: grey;"></span>
+      <input id="searchBox" type="number" min="1" placeholder="type an id..." style="padding: 10px; font-size: 16px;">
+      <button>find</button>
+    </form>
   </div>
 
   <script>
-    var intro = document.getElementById("intro");
-    var music = document.getElementById("music");
-
-    //tries with sound, if blocked plays muted and sound comes on when u click
+    //try to play it loud, if the browser says no it goes quiet till click
     intro.play().catch(function () {
       intro.muted = true;
       intro.play();
       document.onclick = function () { intro.muted = false; };
     });
 
-    //music, happens fater u licke
+    //music, happens fater u licke //trader from the future here, no idea why i cant spell
     function startMusic() {
       music.play().catch(function () {
         document.onclick = function () { music.play(); };
       });
     }
 
-    //gallery stuff
-    var images = []; //the discord images
-    var current = -1; //which one is showing rn
 
-    //gets the images from the bot
-    fetch("/api/images")
-      .then(function (r) { return r.json(); })
-      .then(function (data) {
-        images = data.images.reverse(); //oldest first so the ids dont change when new ones get posted
-      });
 
-    //hides the welcome bit and shows the gallery
-    function enterGallery() {
-      document.getElementById("disclaimer").style.display = "none";
-      document.getElementById("welcome").style.display = "none";
-      document.getElementById("gallery").style.display = "block";
-      randomImage();
+    //hi im a comment
+
+    //grabbing the pics from bot (backwards so the numbers dont get messed up)
+    var images = [];
+    fetch("/api/images").then(r => r.json()).then(data => images = data.reverse());
+
+    function showImage(i) {
+      if (!images[i]) return;
+      pic.src = images[i].url;
+      title.textContent = images[i].title || "untitled";
+      imageId.textContent = "#" + (i + 1);
     }
 
-    //shows the image with that number
-    function showImage(index) {
-      current = index;
-      document.getElementById("galleryImage").src = images[index];
-      document.getElementById("imageId").textContent = "#" + (index + 1);
-      document.getElementById("searchError").textContent = "";
-    }
-
-    //random one but not the same as the last one
+    //picks random imaeg
     function randomImage() {
-      if (images.length == 0) {
-        document.getElementById("imageId").textContent = "no images yet :(";
-        return;
-      }
-      var pick = Math.floor(Math.random() * images.length);
-      if (images.length > 1) {
-        while (pick == current) pick = Math.floor(Math.random() * images.length);
-      }
-      showImage(pick);
+      showImage(Math.floor(Math.random() * images.length));
     }
-
-    //finds an image by its id
-    function searchImage() {
-      var id = Number(document.getElementById("searchBox").value);
-      if (id >= 1 && id <= images.length) {
-        showImage(id - 1);
-      } else {
-        document.getElementById("searchError").textContent = "no image with that id (theres " + images.length + ")";
-      }
-    }
-
-    //lets u press enter in the search box too
-    document.getElementById("searchBox").addEventListener("keydown", function (e) {
-      if (e.key == "Enter") searchImage();
-    });
   </script>
 
 </body>
