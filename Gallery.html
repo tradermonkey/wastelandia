@@ -70,9 +70,9 @@
 
     //hi im a comment
 
-    //grabbing the pics from bot (backwards so the numbers dont get messed up)
+    //grabbing the pics from images.json (my bot makes it, oldest is #1)
     var images = [];
-    fetch("/api/images").then(r => r.json()).then(data => images = data.reverse());
+    fetch("images.json").then(r => r.json()).then(data => images = data.images);
 
     function showImage(i) {
       if (!images[i]) return;
@@ -89,14 +89,8 @@
       }
 
       title.textContent = images[i].title || "untitled";
-      imageId.textContent = "#" + (i + 1);
+      imageId.textContent = "#" + images[i].id;
     }
 
     //picks random imaeg
     function randomImage() {
-      showImage(Math.floor(Math.random() * images.length));
-    }
-  </script>
-
-</body>
-</html>
