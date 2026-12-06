@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>wastelands </title>
+  <link rel="icon" href="doofus.webp">
+  <style>
+    body { background-color: rgb(44, 44, 44); margin: 0; font-family: Arial, sans-serif; color: white; overflow: hidden; }
+
+    /* theatre curtains */
+    .curtain {
+      position: fixed;
+      top: 0;
+      width: 50%;
+      height: 100%;
+      z-index: 2000;
+      /* the stripes make it look like folds of fabric */
+      background: repeating-linear-gradient(90deg, #8b0000 0px, #b22222 30px, #8b0000 60px);
+      box-shadow: 0 0 40px black;
+      animation-duration: 1.5s;
+      animation-delay: 0.5s;
+      animation-timing-function: ease-in-out;
+      animation-fill-mode: forwards;
+    }
+
+    #curtainLeft  { left: 0;  animation-name: openLeft; }
+    #curtainRight { right: 0; animation-name: openRight; }
+
+    @keyframes openLeft  { to { transform: translateX(-100%); } }
+    @keyframes openRight { to { transform: translateX(100%); } }
+
+    /* gold bar along the top */
+    #curtainTop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 40px;
+      z-index: 2001;
+      background: linear-gradient(#d4af37, #8b6914);
+      animation: hideTop 0.5s ease-in 2s forwards;
+    }
+
+    @keyframes hideTop { to { transform: translateY(-100%); } }
+  </style>
+</head>
+<body>
+
+  <!-- curtains -->
+  <div id="curtainTop"></div>
+  <div class="curtain" id="curtainLeft"></div>
+  <div class="curtain" id="curtainRight"></div>
+
+  <!-- the actual gallery stuff goes here -->
+  <h1 style="text-align: center; margin-top: 60px;">Gallery</h1>
+  <p style="text-align: center;"><a href="index.html" style="color: white;">back home</a></p>
+
+</body>
+</html>
