@@ -8,11 +8,20 @@ export default async function handler(req, res) {
   });
   const messages = await r.json();
 
-  //only real pics n gifs, the message is the title
   const images = [];
   for (const m of messages) {
+    //no links in the title thank u
+    const title = m.content.replace(/https?:\/\/\S+/g, "").trim();
+
+    //only real pics n gifs, the message is the title
     for (const a of m.attachments) {
-      if (a.content_type?.startsWith("image/")) images.push({ url: a.url, title: m.content });
+      if (a.content_type?.startsWith("image/")) images.push({ url: a.url, title: title });
+    }
+
+    //tenor gifs aplay as videos
+    for (const e of m.embeds) {
+      if (e.type == "gifv" && e.video?.url) images.push({ url: e.video.url, title: title, video: true });
+      else if (e.type == "image" && e.thumbnail?.url) images.push({ url: e.thumbnail.url, title: title });
     }
   }
 
