@@ -40,6 +40,7 @@
   <div id="gallery">
     <h2 id="title"></h2>
     <img id="pic" style="max-width: 80vw; max-height: 60vh;">
+    <video id="vid" autoplay loop muted playsinline style="max-width: 80vw; max-height: 60vh; display: none;"></video>
     <br><br>
     <button onclick="randomImage()" style="background: #2ecc40;">New image!</button>
     <br><br>
@@ -75,7 +76,18 @@
 
     function showImage(i) {
       if (!images[i]) return;
-      pic.src = images[i].url;
+
+      //gif or pic? only one gets to be on screen
+      if (images[i].video) {
+        vid.src = images[i].url;
+        vid.style.display = "inline";
+        pic.style.display = "none";
+      } else {
+        pic.src = images[i].url;
+        pic.style.display = "inline";
+        vid.style.display = "none";
+      }
+
       title.textContent = images[i].title || "untitled";
       imageId.textContent = "#" + (i + 1);
     }
