@@ -3,7 +3,7 @@
 //bot takes the images from the discord (secret bot not super opsec)
 //token is hidden in vercel so you stupid little stupid dumb stupid stupiders cant take my token hahahahahaha fuck you
 export default async function handler(req, res) {
-  const r = await fetch(`https://discord.com/api/v10/channels/${process.env.DISCORD_CHANNEL}/messages?limit=100000000000`, {
+  const r = await fetch(`https://discord.com/api/v10/channels/${process.env.DISCORD_CHANNEL}/messages?limit=10000`, {
     headers: { Authorization: `Bot ${process.env.DISCORD_TOKEN}` }
   });
   const messages = await r.json();
