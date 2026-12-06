@@ -19,11 +19,16 @@ export default async function handler(req, res) {
     return res.status(r.status).json({ error: "discord said no", discord: messages });
   }
 
-  //only keep the image links
   const images = [];
   for (const m of messages) {
+    //uploaded files
     for (const a of m.attachments || []) {
       if (a.content_type && a.content_type.startsWith("image/")) images.push(a.url);
+    }
+    //links and gifs (tenor, image links etc)
+    for (const e of m.embeds || []) {
+      if (e.image && e.image.url) images.push(e.image.url);
+      else if (e.thumbnail && e.thumbnail.url) images.push(e.thumbnail.url);
     }
   }
 
