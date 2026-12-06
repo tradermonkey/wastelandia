@@ -19,5 +19,3 @@ export default async function handler(req, res) {
   res.setHeader("Cache-Control", "s-maxage=300"); //cooldown 
   res.json(images);
 }
-  res.json({ found: images.length, checked: messages.length, images: images });
-}
