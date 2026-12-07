@@ -1,1 +1,132 @@
-<p>check back soon!</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Biblioteca</title>
+  <link rel="icon" href="doofus.webp">
+<meta charset="UTF-8">
+<style>
+body {
+  background-color:#7a694f;
+}
+</style>
+</head>
+
+<body>
+
+  <!-- the ound -->
+  <!-- <audio id="music" autoplay loop>
+  <source src="library.mp3" type="audio/mpeg">
+    <script>
+    document.addEventListener("click", function () {
+      document.getElementById("music").play();
+    }, { once: true });
+  </script>
+
+
+idk how to make this work atm nor can I be asked. I'll do it at home -->
+
+<!--  text -->
+<p style="font-family: 'Times New Roman', Times, serif; color: white; text-align: center; font-size: 50px;"> Welcome to the Library cuh</p>
+<p style="font-family: 'Times New Roman', Times, serif; color: white; text-align: center; font-size: 20px;">What is ts bro? </p>
+
+<!--buytton-->
+<button id="writeabook" style="font-family: comic sans ms; color: white; background-color: #443a2c; padding: 10px 20px; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 20px; cursor: pointer;" onclick="document.getElementById('disclamer').style.display = 'block'; document.getElementById('writeabook').style.display = 'none';">Write a book...</button>
+   
+<!--poopup-->
+  <div id="disclamer" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background-color: #7a694f; padding: 20px; border-radius: 20px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);">
+    <div style="background: #d1be97; padding: 30px; border-radius: 12px; max-width: 400px;">
+      <h2>PLEASE READ THIS FIRST</h2>
+      <p style="font-family: Arial, Helvetica, sans-serif;">Before you write a book please keep in mind the following:</p>
+      <ul style="font-family: Arial, Helvetica, sans-serif;">
+        <li >You can only write 1 book a day</li>
+        <li>Anything and everything you write WILL be permanently logged</li>
+        <li>Things you write will be visible to everyone</li>
+      </ul>
+      <p>ㅤ</p>
+      <button style="font-family: Arial, Helvetica, sans-serif; color: white; background-color: #443a2c; position: absolute; top: 80%; left: 50%; transform: translate(-50%, -50%); padding: 10px 20px; border: none; border-radius: 12px; cursor: pointer;" onclick="document.getElementById('disclamer').style.display = 'none'; document.getElementById('writebook').style.display = 'block';">Click if you understand</button>
+    </div>
+  </div>
+
+
+  <!-- write a book -->
+  <div id="writebook" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background-color: #6b7265; padding: 20px; border-radius: 20px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);">
+    <div style="background: #99d197; padding: 30px; border-radius: 12px; max-width: 400px;">
+      <h2>Write a Book</h2>
+      <textarea id="authorBox" maxlength="50" style="width: 100%; height: 50px; font-family: Arial, Helvetica, sans-serif;" placeholder="Author Name..." ></textarea>
+      <textarea id="bookBox" maxlength="5000" style="width: 100%; height: 150px; font-family: Arial, Helvetica, sans-serif;" placeholder="Start writing your book here..."></textarea>
+      <p>ㅤ</p>
+      <button style="font-family: Arial, Helvetica, sans-serif; color: white; background-color: #2c442f; position: absolute; top: 80%; left: 50%; transform: translate(-50%, -50%); padding: 10px 20px; border: none; border-radius: 12px; cursor: pointer;" onclick="document.getElementById('writebook').style.display = 'none'; document.getElementById('areyousure').style.display = 'block';">Submit</button>
+    </div>
+  </div>
+
+  <!-- are you sure-->
+  <div id="areyousure" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background-color: #3f1d1d; padding: 20px; border-radius: 20px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);">
+    <div style="background: #af4040; padding: 30px; border-radius: 12px; max-width: 400px;">
+      <h2>Are you sure?</h2>
+      <p style="font-family: Arial, Helvetica, sans-serif;">Are you HAPPPY with your work?</p>
+      <p>ㅤ</p>
+      <button style="font-family: Arial, Helvetica, sans-serif; color: white; background-color: #129207; position: absolute; top: 80%; left: 25%; transform: translate(-50%, -50%); padding: 10px 20px; border: none; border-radius: 12px; cursor: pointer;" onclick="sendBook()">Yes</button>
+      <button style="font-family: Arial, Helvetica, sans-serif; color: white; background-color: #b90808; position: absolute; top: 80%; left: 75%; transform: translate(-50%, -50%); padding: 10px 20px; border: none; border-radius: 12px; cursor: pointer;" onclick="document.getElementById('areyousure').style.display = 'none'; document.getElementById('writebook').style.display = 'block';">No</button>
+    </div>
+  </div>
+
+  <!--succy seed-->
+  <div id="success" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background-color: rgb(64, 175, 73); padding: 20px; border-radius: 20px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);">
+    <div style="background: rgb(64, 175, 73); padding: 30px; border-radius: 12px; max-width: 400px;">
+      <h2>Success!</h2>
+      <p style="font-family: Arial, Helvetica, sans-serif;">Your book has been added to the ®Wastelandian library.</p>
+      <p>ㅤ</p>
+      <button style="font-family: Arial, Helvetica, sans-serif; color: white; background-color: #434642; position: absolute; top: 80%; left: 50%; transform: translate(-50%, -50%); padding: 10px 20px; border: none; border-radius: 12px; cursor: pointer;" onclick="document.getElementById('success').style.display = 'none';">Close</button>  
+    </div>
+
+    <!-- JSON output YESSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS-->
+    <!-- <div id="jsonOutput" style="display: none; margin-top: 20px; font-family: Arial, Helvetica, sans-serif; color: white;"></div>
+    <script src="json.js"></script
+
+
+ignore this. it never worked anyway -->
+
+  </div>
+
+  <!--fallback thing-->
+  <div id="nope" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background-color: #3f1d1d; padding: 20px; border-radius: 20px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);">
+    <div style="background: #af4040; padding: 30px; border-radius: 12px; max-width: 400px;">
+      <h2>Nope</h2>
+      <p id="nopeText" style="font-family: Arial, Helvetica, sans-serif;"></p>
+      <p>ㅤ</p>
+      <button style="font-family: Arial, Helvetica, sans-serif; color: white; background-color: #434642; position: absolute; top: 80%; left: 50%; transform: translate(-50%, -50%); padding: 10px 20px; border: none; border-radius: 12px; cursor: pointer;" onclick="document.getElementById('nope').style.display = 'none'; document.getElementById('writeabook').style.display = 'block';">Close</button>
+    </div>
+  </div>
+
+  <script>
+    //sends ur book off to the library brain
+    function sendBook() {
+      document.getElementById('areyousure').style.display = 'none';
+
+      fetch("/api/book", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          author: document.getElementById('authorBox').value,
+          text: document.getElementById('bookBox').value
+        })
+      })
+        .then(r => r.json())
+        .then(function (result) {
+          if (result.ok) {
+            document.getElementById('success').style.display = 'block';
+            document.getElementById('bookBox').value = '';
+          } else {
+            document.getElementById('nopeText').textContent = result.error;
+            document.getElementById('nope').style.display = 'block';
+          }
+        })
+        .catch(function () {
+          document.getElementById('nopeText').textContent = "couldnt reach the library, try again";
+          document.getElementById('nope').style.display = 'block';
+        });
+    }
+  </script>
+
+</body>
+</html>
