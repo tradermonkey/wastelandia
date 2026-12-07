@@ -21,7 +21,7 @@ export default async function handler(req, res) {
 
   const author = String(req.body?.author || "").trim().slice(0, 50);
   const text = String(req.body?.text || "").trim().slice(0, 5000);
-  if (!text) return res.status(400).json({ error: "u didnt write anything bro" });
+  if (!text) return res.status(400).json({ error: "u didnt write anything brah" });
 
   //w opsec ip scrambler
   const ip = (req.headers["x-forwarded-for"] || "").split(",")[0].trim();
@@ -31,7 +31,7 @@ export default async function handler(req, res) {
   //2 or more people submitting at the exact same time is fine now. JOY!
   try {
     const allowed = await db("SET", `limit:${who}:${today}`, "1", "NX", "EX", "172800");
-    if (allowed !== "OK") return res.status(429).json({ error: "1 book a day greedy" });
+    if (allowed !== "OK") return res.status(429).json({ error: "1 book allowed a day" });  //changed the wording here cause i thought it sounded gay before
 
     const id = await db("INCR", "book_count");
     await db("RPUSH", "books", JSON.stringify({ id: id, author: author || "anonymous", text: text, date: today }));
