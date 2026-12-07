@@ -15,9 +15,10 @@ if os.path.exists(LIST):
 else:
     data = {"channels": {}, "images": []}
 
-#old version only remembered one channel, so that one goes to the first channel in the list
+#old version only remembered the old channel, which i dont care about anymore. new channel starts from the beginning
 if "channels" not in data:
-    data["channels"] = {CHANNELS[0]: data.pop("last_message", "0")}
+    data.pop("last_message", None)
+    data["channels"] = {}
 
 #fingerprints of every pic i already have so i dont get doubles
 seen = set()
