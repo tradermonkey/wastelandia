@@ -24,5 +24,11 @@ jobs:
         run: |
           git config user.name "gallery bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add fungus images.json
-          git diff --cached --quiet || (git commit -m "new pics" && git push)
+          git config http.postBuffer 524288000
+
+          #100 at a time or github trows a hissyfit
+          git ls-files --others --exclude-standard fungus | xargs -r -n 100 sh -c 'git add "$@" && git commit -q -m "new pics" && git push' _
+
+          #list goes last so it never points at pics that arent uploaded yet
+          git add images.json
+          git diff --cached --quiet || (git commit -m "new pics list" && git push)
