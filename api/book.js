@@ -33,8 +33,16 @@ export default async function handler(req, res) {
     const allowed = await db("SET", `limit:${who}:${today}`, "1", "NX", "EX", "172800");
     if (allowed !== "OK") return res.status(429).json({ error: "1 book allowed a day" });  //changed the wording here cause i thought it sounded gay before
 
-    const id = await db("INCR", "book_count");
-    await db("RPUSH", "books", JSON.stringify({ id: id, author: author || "anonymous", text: text, date: today }));
+
+    //ids are now the tittle. if theres more than 1 book with the samw tittle, then they get a number attatlest at the endto differenciate them
+    let id = tittle; 
+    let n = 1;
+    while ((await db("SET", `tittle:${id.toLowerCase()}`, "1", "NX")) !== "OK") {
+      n++;
+      id = `${tittle}_${n}`;
+    }
+    
+    await db("RPUSH", "books", JSON.stringify({ id: id, tittle: tittle, author: author || "anonymous", text: text, date: today }));
 
     res.json({ ok: true, id: id });
   } catch (e) {
