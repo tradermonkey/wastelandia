@@ -20,6 +20,7 @@ export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "nah" });
 
   const author = String(req.body?.author || "").trim().slice(0, 50);
+  const tittle = String(req.body?.tittle || "").trim().slice(0, 50) || "untitled";
   const text = String(req.body?.text || "").trim().slice(0, 5000);
   if (!text) return res.status(400).json({ error: "u didnt write anything brah" });
 
